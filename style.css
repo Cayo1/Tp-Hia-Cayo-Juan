@@ -1,0 +1,167 @@
+/* style.css - Tema oscuro y profesional para "El Cine del Papu" */
+
+/* Palette:
+   - Background: #0b0b0d (near black)
+   - Surface/card: #0f1720 (very dark gray-blue)
+   - Text primary: #e6eef5 (light grey)
+   - Text secondary: #9aa6b2
+   - Accent: #c9a84b (golden) and alternative blue #2f9ce1
+*/
+
+:root{
+  --bg:#0b0b0d;
+  --surface:#0f1720;
+  --muted:#9aa6b2;
+  --text:#e6eef5;
+  --accent:#c9a84b;
+  --accent-2:#2f9ce1;
+  --card-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+
+html,body{
+  height:100%;
+  background:var(--bg);
+  color:var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* HERO */
+.hero{
+  background: linear-gradient(180deg, rgba(15,23,32,0.6), rgba(11,11,13,0.85));
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.hero-img{
+  border-radius: 14px;
+  width:100%;
+  object-fit:cover;
+  box-shadow: var(--card-shadow);
+}
+
+/* Cards dark */
+.card-dark{
+  background: linear-gradient(180deg, rgba(20,24,30,0.85), rgba(12,14,18,0.9));
+  border: 1px solid rgba(255,255,255,0.04);
+  color:var(--text);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card-dark:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 12px 34px rgba(0,0,0,0.7);
+}
+
+/* Buttons */
+.btn-accent{
+  background: linear-gradient(90deg, var(--accent), #b88f3d);
+  color: #081018;
+  border: none;
+  font-weight:600;
+  box-shadow: 0 6px 18px rgba(201,168,75,0.12);
+}
+.btn-accent:hover{
+  filter:brightness(.95);
+}
+
+/* Inputs & dark form controls */
+.input-dark{
+  background: rgba(255,255,255,0.02);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: none;
+}
+.form-control:focus, .form-select:focus{
+  border-color: rgba(47,156,225,0.9);
+  box-shadow: 0 0 0 0.15rem rgba(47,156,225,0.08);
+  background: rgba(255,255,255,0.02);
+}
+
+/* Footer */
+.footer{
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,0.01));
+  color:var(--muted);
+  font-size:0.95rem;
+}
+
+/* Navbar brand */
+.navbar-brand{
+  font-weight:700;
+  letter-spacing:0.2px;
+  color:var(--text) !important;
+}
+
+/* Card images */
+.card-img-top{
+  height:220px;
+  object-fit:cover;
+}
+
+/* Mini thumb in resumen */
+.mini-thumb{
+  width:80px;
+  height:80px;
+  object-fit:cover;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.04);
+}
+
+/* Headings */
+h1,h2,h3,h4,h5{
+  color:var(--text);
+}
+.lead { color: #bfcbd6; }
+
+/* Accent span */
+.accent{
+  color: var(--accent);
+  text-shadow: 0 2px 8px rgba(201,168,75,0.08);
+}
+
+/* Small screens adjustments */
+@media (max-width: 576px){
+  .hero-img { display:none; } /* hide for compactness */
+}
+
+/* Utility tweaks */
+.text-muted { color: var(--muted) !important; }
+.link-light { color: rgba(255,255,255,0.75); text-decoration:none; }
+.link-light:hover { color: var(--accent-2); }
+
+/* Accessibility: focus outline strong */
+:focus {
+  outline: 3px solid rgba(47,156,225,0.12);
+  outline-offset: 2px;
+}
+/* === Corrección de color en formularios === */
+input, select, textarea {
+  color: #fff !important;               /* texto blanco visible */
+  background-color: #1e1e1e !important; /* fondo oscuro coherente */
+  border: 1px solid #666;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #aaa !important;               /* placeholder gris claro */
+}
+
+/* Para selects: opciones visibles */
+select option {
+  background-color: #1e1e1e;  /* mismo fondo oscuro */
+  color: #fff;                /* texto blanco */
+}
+
+/* Efecto hover en opciones del desplegable */
+select option:hover {
+  background-color: #333;
+}
+.dropdown-menu {
+  background-color: #1e1e1e !important;
+  color: #fff !important;
+}
+
+.dropdown-item {
+  color: #fff !important;
+}
+
+.dropdown-item:hover {
+  background-color: #333 !important;
+  color: #ffd700 !important; /* dorado, a tono con tu botón */
+}
